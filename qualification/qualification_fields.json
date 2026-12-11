@@ -1,0 +1,47 @@
+[
+  {
+    "name": "property_type",
+    "description": "Residential, commercial, industrial or agricultural",
+    "allowed_values": ["Residential", "Commercial", "Industrial", "Agricultural"],
+    "type": "string"
+  },
+  {
+    "name": "ownership",
+    "description": "Sole or joint ownership",
+    "allowed_values": ["Sole", "Joint"],
+    "type": "string"
+  },
+  {
+    "name": "original_documents_available",
+    "description": "Whether original property documents are available",
+    "allowed_values": ["Available", "Not available"],
+    "type": "string"
+  },
+  {
+    "name": "loan_amount_requested",
+    "description": "Requested loan amount in rupees",
+    "type": "string"
+  },
+  {
+    "name": "occupation",
+    "description": "Salaried or self-employed",
+    "allowed_values": ["Salaried", "Self-employed"],
+    "type": "string"
+  },
+  {
+    "name": "income_mode",
+    "description": "Income received through a bank account or entirely in cash",
+    "allowed_values": ["Bank account", "Entirely cash"],
+    "type": "string"
+  },
+  {
+    "name": "property_market_value",
+    "description": "Estimated current property market value in rupees",
+    "type": "string"
+  },
+  {
+    "name": "loan_tenure",
+    "description": "Requested loan tenure in years",
+    "type": "string"
+  }
+]

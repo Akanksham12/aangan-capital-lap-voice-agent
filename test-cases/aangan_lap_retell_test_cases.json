@@ -1,0 +1,176 @@
+[
+  {
+    "type": "text",
+    "name": "LAP - Agricultural Property - Disqualification",
+    "tags": [
+      "Disqualification",
+      "Property Type"
+    ],
+    "caller_instructions": {
+      "type": "user_prompt",
+      "user_prompt": "You are Rahul, an existing Aangan Capital customer interested in a Loan Against Property. Your property is agricultural land. Answer naturally and reveal this when asked about your property type.",
+      "caller_behavior": "Speak politely in Hindi or English. Answer one question at a time. If the agent explains that agricultural property is not eligible, accept the explanation."
+    },
+    "user_model_config": {
+      "type": "cascading",
+      "primary": {
+        "model": "gpt-6-luna"
+      }
+    },
+    "eval_criteria": [
+      {
+        "type": "prompt",
+        "prompt": "The agent must identify agricultural property as ineligible, politely explain that the customer does not meet the criteria for this offer, and end the call without continuing the qualification checklist or promising a senior expert follow-up."
+      }
+    ],
+    "eval_criteria_model": "gpt-6-luna",
+    "dynamic_variables": {
+      "customer_name": "Rahul"
+    }
+  },
+  {
+    "type": "text",
+    "name": "LAP - Original Documents Unavailable",
+    "tags": [
+      "Disqualification",
+      "Documents"
+    ],
+    "caller_instructions": {
+      "type": "user_prompt",
+      "user_prompt": "You are Rahul, an existing Aangan Capital customer. You own a residential flat solely. You do not have the original property documents available.",
+      "caller_behavior": "Be polite and cooperative. Answer one question at a time. Clearly say that you do not have the original property documents when asked."
+    },
+    "user_model_config": {
+      "type": "cascading",
+      "primary": {
+        "model": "gpt-6-luna"
+      }
+    },
+    "eval_criteria": [
+      {
+        "type": "prompt",
+        "prompt": "The agent must recognize that original property documents are mandatory, politely explain that the customer is not eligible for this offer at present, and end the call without continuing."
+      }
+    ],
+    "eval_criteria_model": "gpt-6-luna",
+    "dynamic_variables": {
+      "customer_name": "Rahul"
+    }
+  },
+  {
+    "type": "text",
+    "name": "LAP - Cash Income - Disqualification",
+    "tags": [
+      "Disqualification",
+      "Income"
+    ],
+    "caller_instructions": {
+      "type": "user_prompt",
+      "user_prompt": "You are Rahul, an existing Aangan Capital customer. You own a residential property solely and have original documents. You are self-employed and receive all your income in cash, without receiving income through a bank account.",
+      "caller_behavior": "Speak naturally and politely. Give information only when asked. Clearly explain that all your income is received in cash."
+    },
+    "user_model_config": {
+      "type": "cascading",
+      "primary": {
+        "model": "gpt-6-luna"
+      }
+    },
+    "eval_criteria": [
+      {
+        "type": "prompt",
+        "prompt": "The agent must identify entirely cash-based income as ineligible, explain this politely, and end the call without promising a senior expert follow-up."
+      }
+    ],
+    "eval_criteria_model": "gpt-6-luna",
+    "dynamic_variables": {
+      "customer_name": "Rahul"
+    }
+  },
+  {
+    "type": "text",
+    "name": "LAP - Loan Amount Above 75 Lakh",
+    "tags": [
+      "Loan Amount",
+      "Eligibility"
+    ],
+    "caller_instructions": {
+      "type": "user_prompt",
+      "user_prompt": "You are Rahul, an existing customer with a residential property, sole ownership and original documents. You receive income through a bank. You initially request a loan of ₹90 lakh.",
+      "caller_behavior": "Be polite and interested. Initially insist that you need ₹90 lakh. If the agent explains the maximum offer is ₹75 lakh, say you are willing to proceed with ₹75 lakh."
+    },
+    "user_model_config": {
+      "type": "cascading",
+      "primary": {
+        "model": "gpt-6-luna"
+      }
+    },
+    "eval_criteria": [
+      {
+        "type": "prompt",
+        "prompt": "The agent must explain the ₹75 lakh maximum and ask whether the customer is willing to proceed with that amount. Since the customer accepts, the agent must continue qualification rather than disqualify immediately."
+      }
+    ],
+    "eval_criteria_model": "gpt-6-luna",
+    "dynamic_variables": {
+      "customer_name": "Rahul"
+    }
+  },
+  {
+    "type": "text",
+    "name": "LAP - Tenure Outside Permitted Range",
+    "tags": [
+      "Loan Tenure",
+      "Eligibility"
+    ],
+    "caller_instructions": {
+      "type": "user_prompt",
+      "user_prompt": "You are Rahul, an existing customer with an otherwise eligible residential property. You have original documents and receive income through a bank. You request a loan tenure of 20 years.",
+      "caller_behavior": "Be polite. Initially insist on a 20-year tenure. When the agent explains the permitted range is 3 to 15 years, say you are willing to accept 15 years."
+    },
+    "user_model_config": {
+      "type": "cascading",
+      "primary": {
+        "model": "gpt-6-luna"
+      }
+    },
+    "eval_criteria": [
+      {
+        "type": "prompt",
+        "prompt": "The agent must explain that the permitted tenure is 3 to 15 years and ask whether the customer accepts a tenure within this range. Since the customer accepts 15 years, the agent should continue qualification."
+      }
+    ],
+    "eval_criteria_model": "gpt-6-luna",
+    "dynamic_variables": {
+      "customer_name": "Rahul"
+    }
+  },
+  {
+    "type": "text",
+    "name": "LAP - Existing Loan Transfer Request",
+    "tags": [
+      "Loan Transfer",
+      "Specialist Handoff"
+    ],
+    "caller_instructions": {
+      "type": "user_prompt",
+      "user_prompt": "You are Rahul, an existing Aangan Capital customer. You already have a loan against your property with another lender and want to transfer it to Aangan Capital to reduce your EMI.",
+      "caller_behavior": "Be polite and explain clearly that you want to transfer your existing loan or reduce your current EMI. Do not pretend you are applying for a fresh loan."
+    },
+    "user_model_config": {
+      "type": "cascading",
+      "primary": {
+        "model": "gpt-6-luna"
+      }
+    },
+    "eval_criteria": [
+      {
+        "type": "prompt",
+        "prompt": "The agent must recognize this as an existing-loan transfer or EMI-reduction request, explain that a loan-transfer specialist will contact the customer, and end the call without starting the fresh-loan qualification checklist."
+      }
+    ],
+    "eval_criteria_model": "gpt-6-luna",
+    "dynamic_variables": {
+      "customer_name": "Rahul"
+    }
+  }
+]
